@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap');
+
+body, html {
+  margin: 0; padding: 0;
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+  background-color: #000;
+  overflow: hidden;
+}
+
+.main-wrapper {
+  position: relative;
+  width: 100%; height: 100vh;
+  display: flex; justify-content: center; align-items: center;
+}
+
+.background-video {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; z-index: 0;
+  filter: brightness(45%) contrast(110%);
+}
+
+.pattern-overlay {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 15px 15px;
+  pointer-events: none;
+}
+
+/* --- Professional Card Design --- */
+.professional-card {
+  position: relative; z-index: 2;
+  background: rgba(10, 10, 12, 0.7);
+  backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 40px;
+  width: 380px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+  text-align: left;
+}
+
+.card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 30px;
+}
+
+.status-indicator {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: #888; letter-spacing: 1px;
+}
+
+.status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+}
+.status-dot.active { background: #10b981; box-shadow: 0 0 10px #10b981; }
+.status-dot.paused { background: #ef4444; }
+
+.serial-number { font-size: 10px; color: #444; }
+
+.main-title {
+  font-size: 24px; font-weight: 600; margin: 0 0 15px 0;
+  letter-spacing: -0.5px;
+}
+
+.divider { height: 1px; background: rgba(255,255,255,0.05); margin-bottom: 25px; }
+
+.info-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  margin-bottom: 35px;
+}
+
+.info-item { display: flex; flex-direction: column; gap: 5px; }
+.label { font-size: 9px; color: #555; letter-spacing: 1.5px; }
+.value { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #aaa; }
+.value.highlight { color: #38bdf8; }
+
+.counter-section {
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px; padding: 20px;
+  text-align: center; margin-bottom: 25px;
+}
+
+.counter-label { font-size: 10px; color: #444; letter-spacing: 2px; }
+.counter-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 48px; font-weight: 700; color: #fff;
+}
+
+.action-btn {
+  width: 100%; padding: 16px; border-radius: 6px;
+  background: #fff; color: #000; border: none;
+  font-weight: 600; font-size: 13px; letter-spacing: 1px;
+  cursor: pointer; transition: all 0.2s;
+}
+.action-btn:hover { background: #38bdf8; color: #fff; transform: translateY(-2px); }
+
+/* --- Music Player (Bottom Left) --- */
+.premium-player {
+  position: absolute; bottom: 40px; left: 40px; z-index: 10;
+  display: flex; align-items: center; gap: 20px;
+  padding: 12px 24px 12px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 60px;
+}
+
+.cd-wrapper { width: 56px; height: 56px; position: relative; }
+.cd-wrapper.spinning { animation: spin 6s linear infinite; }
+.cd-wrapper.paused { animation-play-state: paused; }
+
+.cd-base {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: #111; overflow: hidden; display: flex; justify-content: center; align-items: center;
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.album-cover { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+.cd-center {
+  position: absolute; width: 12px; height: 12px; background: #000;
+  border-radius: 50%; border: 2px solid rgba(255,255,255,0.2);
+}
+
+.player-content { display: flex; align-items: center; gap: 30px; }
+.track-meta { display: flex; flex-direction: column; }
+.song-title { font-size: 14px; font-weight: 600; }
+.artist-name { font-size: 11px; color: #666; }
+
+.play-toggle-btn {
+  background: rgba(255,255,255,0.1); border: none; color: #fff;
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  cursor: pointer; transition: 0.2s;
+}
+.play-toggle-btn:hover { background: #38bdf8; }
+
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
